@@ -15,6 +15,16 @@ impl Role {
             team,
         }
     }
+
+    fn output(&self) {
+        match &self.team {
+            None => println!("{} ({} players)", self.name, self.player_count),
+            Some(team_name) => println!(
+                "{} ({} player, team: {})",
+                self.name, self.player_count, team_name
+            ),
+        }
+    }
 }
 
 fn main() {
@@ -24,7 +34,7 @@ fn main() {
         1,
         Some(String::from("Inside")),
     );
-    println!("{shieldbearer:#?}");
+    shieldbearer.output();
 
     let oracle_clearer = Role::new(
         String::from("Oracle Clearer"),
@@ -32,7 +42,7 @@ fn main() {
         2,
         Some(String::from("Inside")),
     );
-    println!("{oracle_clearer:#?}");
+    oracle_clearer.output();
 
     let conflux_defender = Role::new(
         String::from("Conflux Defender"),
@@ -40,5 +50,5 @@ fn main() {
         6,
         None,
     );
-    println!("{conflux_defender:#?}");
+    conflux_defender.output();
 }
