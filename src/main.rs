@@ -17,11 +17,17 @@ impl Role {
     }
 
     fn output(&self) {
+        let player_wording = if self.player_count > 1 {
+            "players"
+        } else {
+            "player"
+        };
+
         match &self.team {
-            None => println!("{} ({} players)", self.name, self.player_count),
+            None => println!("{} ({} {})", self.name, self.player_count, player_wording),
             Some(team_name) => println!(
-                "{} ({} player, team: {})",
-                self.name, self.player_count, team_name
+                "{} ({} {}, team: {})",
+                self.name, self.player_count, player_wording, team_name
             ),
         }
     }
