@@ -36,22 +36,28 @@ impl Role {
 struct Encounter {
     name: String,
     roles: Vec<Role>,
+    boss: Option<String>,
 }
 
 impl Encounter {
-    fn new(name: String, roles: Vec<Role>) -> Self {
-        Self { name, roles }
+    fn new(name: String, roles: Vec<Role>, boss: Option<String>) -> Self {
+        Self { name, roles, boss }
     }
 
     fn output(&self) {
-        println!("Encounter: {}, with the following roles:", &self.name);
+        println!("Encounter: {}, with the following roles:", self.name);
         for role in &self.roles {
-            role.output()
+            role.output();
+        }
+        if let Some(boss_name) = &self.boss {
+            println!("With the following Boss: {}", boss_name)
         }
     }
 }
 
 fn main() {
+    // atheon encounter section
+
     let shieldbearer = Role::new(
         String::from("Shieldbearer"),
         String::from("Picks up the shield and cleanses the debuff."),
@@ -66,17 +72,30 @@ fn main() {
         Some(String::from("Inside")),
     );
 
+    let atheon_boss = "Atheon, Time's Conflux";
+
+    let atheon_roles = vec![shieldbearer, oracle_clearer];
+
+    let encounter_atheon = Encounter::new(
+        String::from("Atheon, Time's Conflux"),
+        atheon_roles,
+        Some(String::from(atheon_boss)),
+    );
+
+    encounter_atheon.output();
+
+    // confluxes encounter section
+
     let conflux_defender = Role::new(
         String::from("Conflux Defender"),
         String::from("Defend confluxes & clear ads."),
         6,
         None,
     );
-    conflux_defender.output();
 
-    let atheon_roles: Vec<Role> = vec![shieldbearer, oracle_clearer];
+    let conflux_roles = vec![conflux_defender];
 
-    let encounter_atheon = Encounter::new(String::from("Atheon"), atheon_roles);
+    let encounter_confluxes = Encounter::new(String::from("Confluxes"), conflux_roles, None);
 
-    encounter_atheon.output();
+    encounter_confluxes.output();
 }
