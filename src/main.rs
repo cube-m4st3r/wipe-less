@@ -33,6 +33,24 @@ impl Role {
     }
 }
 
+struct Encounter {
+    name: String,
+    roles: Vec<Role>,
+}
+
+impl Encounter {
+    fn new(name: String, roles: Vec<Role>) -> Self {
+        Self { name, roles }
+    }
+
+    fn output(&self) {
+        println!("Encounter: {}, with the following roles:", &self.name);
+        for role in &self.roles {
+            role.output()
+        }
+    }
+}
+
 fn main() {
     let shieldbearer = Role::new(
         String::from("Shieldbearer"),
@@ -40,7 +58,6 @@ fn main() {
         1,
         Some(String::from("Inside")),
     );
-    shieldbearer.output();
 
     let oracle_clearer = Role::new(
         String::from("Oracle Clearer"),
@@ -48,7 +65,6 @@ fn main() {
         2,
         Some(String::from("Inside")),
     );
-    oracle_clearer.output();
 
     let conflux_defender = Role::new(
         String::from("Conflux Defender"),
@@ -57,4 +73,10 @@ fn main() {
         None,
     );
     conflux_defender.output();
+
+    let atheon_roles: Vec<Role> = vec![shieldbearer, oracle_clearer];
+
+    let encounter_atheon = Encounter::new(String::from("Atheon"), atheon_roles);
+
+    encounter_atheon.output();
 }
