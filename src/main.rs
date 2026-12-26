@@ -55,6 +55,47 @@ impl Encounter {
     }
 }
 
+enum ActivityKind {
+    Raid,
+    Dungeon,
+}
+
+struct Activity {
+    name: String,
+    encounters: Vec<Encounter>,
+    kind: ActivityKind,
+}
+
+impl Activity {
+    fn new(name: String, encounters: Vec<Encounter>, kind: ActivityKind) -> Self {
+        Self {
+            name,
+            encounters,
+            kind,
+        }
+    }
+
+    fn output(&self) {
+        let activity_kind: &str = match self.kind {
+            ActivityKind::Dungeon => "Dungeon",
+            ActivityKind::Raid => "Raid",
+        };
+
+        let encounter_wording: &str = if self.encounters.len() > 1 {
+            "Encounters"
+        } else {
+            "Encounter"
+        };
+        println!(
+            "{}: {}, with the following {}:",
+            activity_kind, self.name, encounter_wording
+        );
+        for encounter in &self.encounters {
+            encounter.output();
+        }
+    }
+}
+
 fn main() {
     // atheon encounter section
 
@@ -82,8 +123,6 @@ fn main() {
         Some(String::from(atheon_boss)),
     );
 
-    encounter_atheon.output();
-
     // confluxes encounter section
 
     let conflux_defender = Role::new(
@@ -97,5 +136,14 @@ fn main() {
 
     let encounter_confluxes = Encounter::new(String::from("Confluxes"), conflux_roles, None);
 
-    encounter_confluxes.output();
+    // Vault of Glass raid section
+
+    let vault_of_glass_encounters = vec![encounter_confluxes, encounter_atheon];
+    let vault_of_glass_raid = Activity::new(
+        String::from("Vault of Glass"),
+        vault_of_glass_encounters,
+        ActivityKind::Raid,
+    );
+
+    vault_of_glass_raid.output();
 }
