@@ -1,49 +1,10 @@
+mod activity;
 mod encounter;
 mod role;
 
+use crate::activity::{Activity, ActivityKind};
 use crate::encounter::Encounter;
 use crate::role::Role;
-
-enum ActivityKind {
-    Raid,
-    Dungeon,
-}
-
-struct Activity {
-    name: String,
-    encounters: Vec<Encounter>,
-    kind: ActivityKind,
-}
-
-impl Activity {
-    fn new(name: String, encounters: Vec<Encounter>, kind: ActivityKind) -> Self {
-        Self {
-            name,
-            encounters,
-            kind,
-        }
-    }
-
-    fn output(&self) {
-        let activity_kind: &str = match self.kind {
-            ActivityKind::Dungeon => "Dungeon",
-            ActivityKind::Raid => "Raid",
-        };
-
-        let encounter_wording: &str = if self.encounters.len() > 1 {
-            "Encounters"
-        } else {
-            "Encounter"
-        };
-        println!(
-            "{}: {}, with the following {}:",
-            activity_kind, self.name, encounter_wording
-        );
-        for encounter in &self.encounters {
-            encounter.output();
-        }
-    }
-}
 
 fn main() {
     // atheon encounter section
