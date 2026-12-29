@@ -1,28 +1,8 @@
+mod encounter;
 mod role;
 
+use crate::encounter::Encounter;
 use crate::role::Role;
-
-struct Encounter {
-    name: String,
-    roles: Vec<Role>,
-    boss: Option<String>,
-}
-
-impl Encounter {
-    fn new(name: String, roles: Vec<Role>, boss: Option<String>) -> Self {
-        Self { name, roles, boss }
-    }
-
-    fn output(&self) {
-        println!("Encounter: {}, with the following roles:", self.name);
-        for role in &self.roles {
-            role.output();
-        }
-        if let Some(boss_name) = &self.boss {
-            println!("With the following Boss: {}", boss_name)
-        }
-    }
-}
 
 enum ActivityKind {
     Raid,
