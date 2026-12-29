@@ -1,4 +1,4 @@
-name: Rust linting
+name: Rust linting & building
 on:
   push:
     branches: [main]
@@ -8,8 +8,14 @@ env:
 
 jobs:
   lint:
-    name: Rust project - latest
+    name: Lint Rust project - latest
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - run: cargo fmt --check
+  build:
+    name: Build Rust project - latest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: cargo build
