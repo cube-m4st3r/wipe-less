@@ -1,3 +1,4 @@
+use crate::effect::Effect;
 use crate::mechanic::Mechanic;
 use crate::role::Role;
 
@@ -6,6 +7,7 @@ pub struct Encounter {
     roles: Vec<Role>,
     boss: Option<String>,
     mechanics: Vec<Mechanic>,
+    effects: Vec<Effect>,
 }
 
 impl Encounter {
@@ -14,12 +16,14 @@ impl Encounter {
         roles: Vec<Role>,
         boss: Option<String>,
         mechanics: Vec<Mechanic>,
+        effects: Vec<Effect>,
     ) -> Self {
         Self {
             name,
             roles,
             boss,
             mechanics,
+            effects,
         }
     }
 
@@ -35,6 +39,11 @@ impl Encounter {
         println!("Including following mechanics:");
         for mechanic in &self.mechanics {
             mechanic.output();
+        }
+
+        println!("Featuring following effects:");
+        for effect in &self.effects {
+            effect.output();
         }
     }
 }

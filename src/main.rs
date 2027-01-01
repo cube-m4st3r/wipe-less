@@ -1,15 +1,30 @@
 mod activity;
+mod effect;
 mod encounter;
 mod mechanic;
 mod role;
 
 use crate::activity::{Activity, ActivityKind};
+use crate::effect::{Effect, EffectKind};
 use crate::encounter::Encounter;
 use crate::mechanic::Mechanic;
 use crate::role::Role;
 
 fn main() {
     // atheon encounter section
+
+    let marked_for_negation_debuff = Effect::new(
+        String::from("Marked for Negation"),
+        String::from("A debuff that will kill you, if you don't cleanse it."),
+        EffectKind::Debuff,
+    );
+    let atheon_detain_debuff = Effect::new(
+        String::from("Detain"),
+        String::from(
+            "A debuff that will spawn a cage around you, which will chain with other nearby players.",
+        ),
+        EffectKind::Debuff,
+    );
 
     let shieldbearer = Role::new(
         String::from("Shieldbearer"),
@@ -52,6 +67,7 @@ fn main() {
         atheon_roles,
         Some(String::from(atheon_boss)),
         atheon_mechanics,
+        vec![atheon_detain_debuff],
     );
 
     // confluxes encounter section
@@ -83,6 +99,7 @@ fn main() {
         conflux_roles,
         None,
         confluxes_mechanics,
+        vec![marked_for_negation_debuff],
     );
 
     // Vault of Glass raid section
