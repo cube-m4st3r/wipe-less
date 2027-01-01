@@ -1,9 +1,11 @@
 mod activity;
 mod encounter;
+mod mechanic;
 mod role;
 
 use crate::activity::{Activity, ActivityKind};
 use crate::encounter::Encounter;
+use crate::mechanic::Mechanic;
 use crate::role::Role;
 
 fn main() {
@@ -27,10 +29,21 @@ fn main() {
 
     let atheon_roles = vec![shieldbearer, oracle_clearer];
 
+    let mut atheon_mechanics: Vec<Mechanic> = Vec::with_capacity(4); // to-do: add shieldbearer, oracle team (clear & read) and ad-clear team mechanic descriptions
+    let atheon_dps_detain = Mechanic::new(
+        String::from("Detain"),
+        String::from(
+            "During DPS Phase, a random player will be selected for detained in time. Make sure to move away from nearby players to not include them inside of the detain cage.",
+        ),
+    );
+
+    atheon_mechanics.push(atheon_dps_detain);
+
     let encounter_atheon = Encounter::new(
         String::from("Atheon, Time's Conflux"),
         atheon_roles,
         Some(String::from(atheon_boss)),
+        atheon_mechanics,
     );
 
     // confluxes encounter section
@@ -44,7 +57,22 @@ fn main() {
 
     let conflux_roles = vec![conflux_defender];
 
-    let encounter_confluxes = Encounter::new(String::from("Confluxes"), conflux_roles, None);
+    let mut confluxes_mechanics: Vec<Mechanic> = Vec::with_capacity(2);
+    let confluxes_ad_clear = Mechanic::new(
+        String::from("Ad-Clear"),
+        String::from(
+            "Clear the enemies spawning inside of the room. Make sure to also kill the Hobgoblins spawning further in the back, on either the platforms or walls.",
+        ),
+    );
+
+    confluxes_mechanics.push(confluxes_ad_clear);
+
+    let encounter_confluxes = Encounter::new(
+        String::from("Confluxes"),
+        conflux_roles,
+        None,
+        confluxes_mechanics,
+    );
 
     // Vault of Glass raid section
 
