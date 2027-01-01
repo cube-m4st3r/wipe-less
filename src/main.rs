@@ -29,11 +29,10 @@ fn main() {
 
     let atheon_roles = vec![shieldbearer, oracle_clearer];
 
-    let mut atheon_mechanics: Vec<Mechanic> = Vec::with_capacity(4); // to-do: add shieldbearer, oracle team (clear & read) and ad-clear team mechanic descriptions
     let atheon_dps_detain = Mechanic::new(
         String::from("Detain"),
         String::from(
-            "During DPS Phase, a random player will be selected for detained in time. Make sure to move away from nearby players to not include them inside of the detain cage.",
+            "During DPS Phase, a random player will be selected to be detained in time. Make sure to move away from nearby players to not include them inside of the detain cage.",
         ),
         vec![],
     );
@@ -41,13 +40,12 @@ fn main() {
     let atheon_shieldbearer = Mechanic::new(
         String::from("Shieldbearer"),
         String::from(
-            "Pick up the Shield inside of the room, go all the way to the back from your starting point, with your team, and occassionally BLOCK with your shield, to cleanse the debuff.",
+            "Pick up the Shield inside of the room, go all the way to the back from your starting point, with your team, and frequently BLOCK with your shield, to cleanse the debuff.",
         ),
         vec![String::from("Shieldbearer")],
     );
 
-    atheon_mechanics.push(atheon_dps_detain);
-    atheon_mechanics.push(atheon_shieldbearer);
+    let atheon_mechanics: Vec<Mechanic> = vec![atheon_dps_detain, atheon_shieldbearer]; // to-do: add oracle team (clear & read) and ad-clear team mechanic descriptions
 
     let encounter_atheon = Encounter::new(
         String::from("Atheon, Time's Conflux"),

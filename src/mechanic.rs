@@ -16,7 +16,7 @@ impl Mechanic {
     pub fn output(&self) {
         println!("Mechanic: {}, {}", self.name, self.description);
         if !self.role_names.is_empty() {
-            println!("With designated roles: {}", &self.role_names.join(", "));
+            println!("With designated roles: {}", self.role_names.join(", "));
         }
     }
 }
