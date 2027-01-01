@@ -38,7 +38,7 @@ impl Encounter {
 
         println!("Including following mechanics:");
         for mechanic in &self.mechanics {
-            mechanic.output();
+            println!("{}", mechanic.to_text());
         }
 
         println!("Featuring following effects:");

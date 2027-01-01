@@ -13,10 +13,14 @@ impl Mechanic {
         }
     }
 
-    pub fn output(&self) {
-        println!("Mechanic: {}, {}", self.name, self.description);
+    pub fn to_text(&self) -> String {
+        let mut wording = format!("Mechanic: {}, {}.", self.name, self.description);
         if !self.role_names.is_empty() {
-            println!("With designated roles: {}", self.role_names.join(", "));
+            wording.push_str(&format!(
+                "\nWith designated roles: {}",
+                self.role_names.join(", ")
+            ));
         }
+        return wording;
     }
 }
