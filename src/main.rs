@@ -35,9 +35,19 @@ fn main() {
         String::from(
             "During DPS Phase, a random player will be selected for detained in time. Make sure to move away from nearby players to not include them inside of the detain cage.",
         ),
+        vec![],
+    );
+
+    let atheon_shieldbearer = Mechanic::new(
+        String::from("Shieldbearer"),
+        String::from(
+            "Pick up the Shield inside of the room, go all the way to the back from your starting point, with your team, and occassionally BLOCK with your shield, to cleanse the debuff.",
+        ),
+        vec![String::from("Shieldbearer")],
     );
 
     atheon_mechanics.push(atheon_dps_detain);
+    atheon_mechanics.push(atheon_shieldbearer);
 
     let encounter_atheon = Encounter::new(
         String::from("Atheon, Time's Conflux"),
@@ -57,12 +67,15 @@ fn main() {
 
     let conflux_roles = vec![conflux_defender];
 
+    let confluxes_mechanics_role_names = vec![String::from("Conflux Defender")];
+
     let mut confluxes_mechanics: Vec<Mechanic> = Vec::with_capacity(2);
     let confluxes_ad_clear = Mechanic::new(
         String::from("Ad-Clear"),
         String::from(
             "Clear the enemies spawning inside of the room. Make sure to also kill the Hobgoblins spawning further in the back, on either the platforms or walls.",
         ),
+        confluxes_mechanics_role_names,
     );
 
     confluxes_mechanics.push(confluxes_ad_clear);
