@@ -30,7 +30,7 @@ impl Encounter {
     pub fn output(&self) {
         println!("Encounter: {}, with the following roles:", self.name);
         for role in &self.roles {
-            role.output();
+            println!("{}", role.to_text());
         }
         if let Some(boss_name) = &self.boss {
             println!("With the following Boss: {}", boss_name)
