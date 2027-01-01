@@ -83,7 +83,6 @@ fn main() {
 
     let confluxes_mechanics_role_names = vec![String::from("Conflux Defender")];
 
-    let mut confluxes_mechanics: Vec<Mechanic> = Vec::with_capacity(2);
     let confluxes_ad_clear = Mechanic::new(
         String::from("Ad-Clear"),
         String::from(
@@ -92,7 +91,7 @@ fn main() {
         confluxes_mechanics_role_names,
     );
 
-    confluxes_mechanics.push(confluxes_ad_clear);
+    let confluxes_mechanics = vec![confluxes_ad_clear];
 
     let encounter_confluxes = Encounter::new(
         String::from("Confluxes"),
