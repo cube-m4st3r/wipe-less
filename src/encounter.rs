@@ -43,7 +43,7 @@ impl Encounter {
 
         println!("Featuring following effects:");
         for effect in &self.effects {
-            effect.output();
+            println!("{}", effect.to_text());
         }
     }
 }

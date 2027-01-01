@@ -19,12 +19,12 @@ impl Effect {
         }
     }
 
-    pub fn output(&self) {
+    pub fn to_text(&self) -> String {
         let effect_kind: &str = match self.kind {
             EffectKind::Buff => "Buff",
             EffectKind::Debuff => "Debuff",
         };
 
-        println!("{}: {}, {}", effect_kind, self.name, self.description);
+        format!("{}: {}, {}", effect_kind, self.name, self.description)
     }
 }
