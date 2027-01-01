@@ -20,6 +20,11 @@ impl Effect {
     }
 
     pub fn output(&self) {
-        println!("{:?}: {}, {}", self.kind, self.name, self.description);
+        let effect_kind: &str = match self.kind {
+            EffectKind::Buff => "Buff",
+            EffectKind::Debuff => "Debuff",
+        };
+
+        println!("{}: {}, {}", effect_kind, self.name, self.description);
     }
 }
