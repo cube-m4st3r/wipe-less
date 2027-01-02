@@ -20,7 +20,7 @@ impl Activity {
         }
     }
 
-    pub fn output(&self) {
+    pub fn to_text(&self) -> String {
         let activity_kind: &str = match self.kind {
             ActivityKind::Dungeon => "Dungeon",
             ActivityKind::Raid => "Raid",
@@ -31,12 +31,13 @@ impl Activity {
         } else {
             "Encounter"
         };
-        println!(
+        let mut wording = format!(
             "{}: {}, with the following {}:",
             activity_kind, self.name, encounter_wording
         );
         for encounter in &self.encounters {
-            println!("{}", encounter.to_text());
+            wording.push_str(&format!("{}", encounter.to_text()));
         }
+        wording
     }
 }

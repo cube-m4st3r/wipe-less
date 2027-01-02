@@ -110,5 +110,5 @@ fn main() {
         ActivityKind::Raid,
     );
 
-    vault_of_glass_raid.output();
+    println!("{}", vault_of_glass_raid.to_text());
 }
