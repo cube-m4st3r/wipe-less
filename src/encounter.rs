@@ -27,23 +27,26 @@ impl Encounter {
         }
     }
 
-    pub fn output(&self) {
-        println!("Encounter: {}, with the following roles:", self.name);
+    pub fn to_text(&self) -> String {
+        let mut wording = format!("Encounter: {}, with the following roles:", self.name);
+
         for role in &self.roles {
-            println!("{}", role.to_text());
+            wording.push_str(&format!("\n{}", role.to_text()));
         }
+
         if let Some(boss_name) = &self.boss {
-            println!("With the following Boss: {}", boss_name)
+            wording.push_str(&format!("\nWith the following Boss: {}", boss_name));
         }
 
-        println!("Including following mechanics:");
+        wording.push_str("\nIncluding following mechanics:");
         for mechanic in &self.mechanics {
-            println!("{}", mechanic.to_text());
+            wording.push_str(&format!("\n{}", mechanic.to_text()));
         }
 
-        println!("Featuring following effects:");
+        wording.push_str(&format!("\nFeaturing following effects:"));
         for effect in &self.effects {
-            println!("{}", effect.to_text());
+            wording.push_str(&format!("\n{}", effect.to_text()));
         }
+        wording
     }
 }

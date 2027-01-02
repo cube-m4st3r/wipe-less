@@ -36,7 +36,7 @@ impl Activity {
             activity_kind, self.name, encounter_wording
         );
         for encounter in &self.encounters {
-            encounter.output();
+            println!("{}", encounter.to_text());
         }
     }
 }
